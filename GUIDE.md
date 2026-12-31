@@ -43,14 +43,16 @@ Drop these inside this package folder (or `stock/` / `inputs/` — defaults chec
 - **`lines.qrc`** *(unless using a `.PUP`)* — target firmware's stock `qgl/lines.qrc`:
   - **RPCS3:** install the target `.PUP` (**File → Install Firmware**), then copy from `~/.config/rpcs3/dev_flash/vsh/resource/qgl/lines.qrc` *(Windows: `<RPCS3 folder>/dev_flash/vsh/resource/qgl/lines.qrc`)*.
   - **Physical PS3 (`CFW` / `HFW`/`HEN`):** copy `/dev_flash/vsh/resource/qgl/lines.qrc` to a FAT32 USB drive (`dev_usb000/`) with multiMAN, or pull it over FTP (no `/dev_blind` write access needed just to read it).
-- **`custom_render_plugin.rco`** *(required for proper `0.90` startup timing & gameboots)* — grab `vsh/resource/custom_render_plugin.rco` the same way as above. Used as the base so stock `blur`, `anim_coldboot`, `anim_otherboot`, headers, and images stay intact while transplanting `0.90`'s 17-step `anim_coldboot2` and chosen `anim_gameboot`.
+- **`custom_render_plugin.rco`** *(required for proper `0.90` startup timing & gameboots — hover the **`ⓘ`** icon beside **`Stock .rco:`**)* — grab `vsh/resource/custom_render_plugin.rco` the same way as above. Used as the base so stock `blur`, `anim_coldboot`, `anim_otherboot`, headers, and images stay intact while transplanting `0.90`'s 17-step `anim_coldboot2` and chosen `anim_gameboot`.
+  - **On verified `4.84`, `4.89`, `4.92`, or `4.93`:** you can check **`Use prebuilt`** next to **`Stock .rco:`** instead — the builder copies the matching prebuilt `.rco` from `4.80-4.93/gameboots/` for whichever **Gameboot variant** you select.
+  - **On untested/future firmwares (`4.80–4.83`, `4.85–4.88`, `4.90–4.91`, `4.94+`):** supply that firmware's own stock `.rco` for safety.
 - **`PS3UPDAT.PUP` + keys** *(alternative to `lines.qrc`)* — get the `.PUP` from Sony's official update page (latest `4.93`), a PS3 firmware archive (e.g., Darthsternie's Firmware Archive for older OFWs), or PSX-Place (Evilnat CFW / PS3Xploit HFW), and pair it with RPCS3's `rpcs3/Crypto/key_vault.h` or a JSON file `{"erk": "<64 hex>", "riv": "<32 hex>"}`. This only extracts `lines.qrc`, not `custom_render_plugin.rco`.
 
 *(Container parser **`tools/zrn-xmb-extract`** is already bundled unmodified from `z3r0n3br4instorm/ztXMB` under GPL-2.0 — see `LICENSE`.)*
 
 ### Steps
 1. Launch **`PS3-0.90-Pack-Builder.desktop`** (or run `python3 ps3-090-gui.py` inside this folder).
-2. Confirm **`Retail lines.qrc`** (or **`PS3UPDAT.PUP`** + keys) and **`Stock .rco`**.
+2. Confirm **`Retail lines.qrc`** (or **`PS3UPDAT.PUP`** + keys) and **`Stock .rco`** *(or check **`Use prebuilt`** next to it on `4.84` / `4.89` / `4.92` / `4.93`)*.
 3. Choose your options:
    - **Gameboot variant:** `Default` *(best looking)*, `0.90 OG`, or `0.90 Normal`
    - **Glare mode:** `0.90 glare — fc[2] = 12.0` *(recommended)*
@@ -133,7 +135,7 @@ All **5 stock resource files** (`coldboot.raf`, `coldboot_stereo.ac3`, `coldboot
 |---|---|---|
 | **Extracted retail `lines.qrc`** | `--base-qrc` | Target firmware's stock `qgl/lines.qrc` |
 | **`PS3UPDAT.PUP` + keys** | `--base-pup`, `--keys` | Extracts `lines.qrc` directly from a `.PUP` (needs `key_vault.h` or JSON keys) |
-| **Stock `.rco`** | `--stock-rco` | Patches only `anim_coldboot2` / `anim_gameboot` inside stock `custom_render_plugin.rco` (required for `0.90` coldboot timing) |
+| **Stock `.rco` / `Use prebuilt`** | `--stock-rco` | Patches only `anim_coldboot2` / `anim_gameboot` inside stock `custom_render_plugin.rco` (GUI **`Use prebuilt`** copies from `4.80-4.93/gameboots/` for your selected gameboot variant) |
 | **Glare `fc[2]=12.0` / `8.0` / `63.75`** | `--glare-variants` | Swaps in `0.90` `GlareSourcePre.fpo` + `GlareSource.fpo` (`12.0` recommended, `8.0` softer, `63.75` raw strong) |
 | **Retail glare** | *(default without flag)* | Keeps stock `4.xx` glare shaders (no `0.90` crimson boot bloom) |
 | **Disable XMB sparkles** | `--no-sparkles` | Sets `global alpha:float:0` in all 13 `PARTICLES.mnu` entries |
@@ -166,7 +168,8 @@ python3 ps3-090-pack.py \
 - `ps3-090-pack.py` — single CLI builder (`lines.qrc`, `coldboot.raf`, `custom_render_plugin.rco`)
 - `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/`, `tools/zrn-xmb-extract` — bundled builder inputs & GPL-2.0 parser (`LICENSE`)
 - `4.80-4.93/` — ready-to-copy universal package (verified on `4.84`, `4.89`, `4.92`, `4.93`)
-- `ps3-090-hybrid-4.80-4.93.zip` — zipped prebuilt `4.80-4.93/` pack (`3.0 MB`, 16 files, no scripts or `game_ext_plugin.sprx`)
+- `ps3-090-hybrid-4.80-4.93.zip` — zipped prebuilt `4.80-4.93/` pack (ready to install, no Python or `game_ext_plugin.sprx`)
+- `x.90-builder-v1.0.1.zip` *(on GitHub Releases)* — full runnable builder bundle (GUI, CLI, `tools/zrn-xmb-extract`, `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/`, `4.80-4.93/gameboots/`, `GUIDE.md`, `LICENSE`)
 - `ps3-090-pack-out/` — created when you run a build (holds build outputs and timestamped `rpcs3-backup-*` folders)
 
 ### Sharing

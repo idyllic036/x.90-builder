@@ -9,8 +9,12 @@ See **[GUIDE.md](GUIDE.md)** for full instructions (prebuilt pack, GUI/CLI build
 
 > **Never replace `vsh/module/game_ext_plugin.sprx`.** It is intentionally excluded so each console keeps its own firmware's unpatched `.sprx` intact.
 
+## Downloads (Releases)
+- **`ps3-090-hybrid-4.80-4.93.zip`** — ready-to-install prebuilt pack for RPCS3 and physical PS3 *(no Python needed; `4.84`, `4.89`, `4.92`, and `4.93` verified on stock resources)*
+- **`x.90-builder-v1.0.1.zip`** — full runnable GUI/CLI builder with all bundled inputs and `tools/zrn-xmb-extract`
+
 ## What's Inside
-- **`ps3-090-hybrid-4.80-4.93.zip`** (`3.0 MB`, 16 files) — ready-to-install prebuilt pack for RPCS3 and real PS3 (`4.84`, `4.89`, `4.92`, and `4.93` verified byte-identical on stock resources)
+- **`ps3-090-hybrid-4.80-4.93.zip`** — ready-to-install prebuilt pack (`3.0 MB`, includes `GUIDE.md`)
 - **`4.80-4.93/`** — unzipped prebuilt pack (`dev_blind/`, `gameboots/`, `optional/`, `README.txt`)
 - **`ps3-090-gui.py`** / **`PS3-0.90-Pack-Builder.desktop`** — PySide6 GUI builder
 - **`ps3-090-pack.py`** — unified CLI builder
