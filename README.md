@@ -26,7 +26,7 @@ Not needed if you just install the prebuilt zip. To run the GUI/CLI builder:
 pip install pillow numpy PySide6   # add cryptography only for PS3UPDAT.PUP mode
 ```
 ## Visuals
-Coldboot (replaced with SCE logo)
+Coldboot (replaced with PS3 logo)
 
 
 https://github.com/user-attachments/assets/2fa0f4e1-03d5-4642-b639-fa1740db8cec
