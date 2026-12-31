@@ -1,6 +1,14 @@
 4.80-4.93 — Hybrid 0.90 Coldboot/Gameboot -> Retail XMB Wave Pack
 ================================================================
 
+*** WARNING: TESTED ON RPCS3 ONLY — NOT TESTED ON REAL HARDWARE YET ***
+This pack has ONLY been tested in RPCS3 and has NOT been verified on a physical
+PS3 console. Writing to /dev_flash (/dev_blind) can cause boot freezes or
+soft-bricks requiring Recovery Mode. ALWAYS back up your original 5 files
+(coldboot.raf, coldboot_stereo.ac3, coldboot_multi.ac3, custom_render_plugin.rco,
+qgl/lines.qrc) to USB/PC BEFORE overwriting anything, keep your exact CFW/HFW
+.PUP ready for Recovery Mode, and proceed at your own risk.
+
 COMPATIBILITY STATUS
 --------------------
 - Verified byte-identical stock base + tested in RPCS3:

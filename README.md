@@ -4,6 +4,9 @@ Hybrid **Firmware `0.90` coldboot / gameboot → retail `4.80–4.93` XMB wave**
 
 See **[GUIDE.md](GUIDE.md)** for full instructions (prebuilt pack, GUI/CLI builder, RPCS3, and physical PS3 `CFW` / `HFW`/`HEN`).
 
+> [!CAUTION]
+> **Untested on real hardware — RPCS3 only.** This pack and builder have **only been tested in RPCS3** so far and have **not** been verified on a physical PS3 console. Modifying `/dev_flash` (`/dev_blind`) can cause boot freezes or soft-bricks requiring Recovery Mode. **Back up your original 5 files** (`coldboot.raf`, `coldboot_stereo.ac3`, `coldboot_multi.ac3`, `custom_render_plugin.rco`, `qgl/lines.qrc`) to USB/PC **before** overwriting anything, keep your exact CFW/HFW `.PUP` ready for Recovery Mode, and proceed at your own risk.
+
 > **Never replace `vsh/module/game_ext_plugin.sprx`.** It is intentionally excluded so each console keeps its own firmware's unpatched `.sprx` intact.
 
 ## What's Inside

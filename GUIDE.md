@@ -2,6 +2,9 @@
 
 This guide covers using the prebuilt pack, building custom builds with the GUI/CLI, installing in **RPCS3** or on a **physical PS3** (`CFW` / `HFW`/`HEN`), and sharing.
 
+> [!CAUTION]
+> **Untested on real hardware — RPCS3 only.** This pack and builder have **only been tested in RPCS3** so far and have **not** been verified on a physical PS3 console. Modifying `/dev_flash` (`/dev_blind`) can cause boot freezes or soft-bricks requiring Recovery Mode. **Back up your original 5 files** (`coldboot.raf`, `coldboot_stereo.ac3`, `coldboot_multi.ac3`, `custom_render_plugin.rco`, `qgl/lines.qrc`) to USB/PC **before** overwriting anything, keep your exact CFW/HFW `.PUP` ready for Recovery Mode, and proceed at your own risk.
+
 > **Never touch `vsh/module/game_ext_plugin.sprx`.** Both the prebuilt pack and the builder leave it out on purpose so every console keeps its own firmware's unpatched `.sprx` intact.
 
 ---
@@ -86,6 +89,9 @@ Drop these inside this package folder (or `stock/` / `inputs/` — defaults chec
 ---
 
 ## 4. Physical PS3 Way (`CFW` or `HFW`/`HEN`)
+
+> [!CAUTION]
+> **This has only been tested in RPCS3 — NOT on a physical PS3 yet.** Do not skip step 3 (backing up your 5 original files). Have your exact CFW/HFW `.PUP` on hand for Recovery Mode before writing to `/dev_blind`, and proceed at your own risk.
 
 1. Copy **`dev_blind/`** (plus `variants/` — or `gameboots/` and `optional/` from the prebuilt pack — if you want spares) onto a **FAT32 (MBR)** USB drive, or transfer over FTP (FileZilla + multiMAN / webMAN MOD).
 2. Mount `/dev_flash` as writable (`/dev_blind`):
