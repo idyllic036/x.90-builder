@@ -78,8 +78,7 @@ Drop these inside this package folder (or `stock/` / `inputs/` — defaults chec
 1. Back up these 5 files from `~/.config/rpcs3/dev_flash/vsh/resource/` *(Windows: `<RPCS3 folder>/dev_flash/vsh/resource/`)*:
    - `coldboot.raf`, `coldboot_stereo.ac3`, `coldboot_multi.ac3`, `custom_render_plugin.rco`, `qgl/lines.qrc`
 2. Copy everything from `dev_blind/vsh/resource/` into RPCS3's `dev_flash/vsh/resource/` and overwrite.
-   - Optional swaps from a build folder: copy another `.qrc` from `variants/` to `qgl/lines.qrc`, `coldboot-090-orig.raf` to `coldboot.raf`, or another `.rco` from `variants/rco/<variant>/` to `custom_render_plugin.rco`.
-   - *(From the prebuilt `4.80-4.93/` pack, those folders are named `optional/` and `gameboots/`.)*
+   - Optional swaps from `variants/` (or `optional/`): copy your chosen `.qrc` and **rename it to `lines.qrc`** when replacing `qgl/lines.qrc`, copy `coldboot-090-orig.raf` and **rename it to `coldboot.raf`**, or copy another `custom_render_plugin.rco` from `variants/rco/<variant>/` (or `gameboots/<variant>/`, already named `custom_render_plugin.rco`).
 3. Launch **File → Boot VSH/XMB**.
 
 ### RPCS3 Tips
@@ -107,7 +106,7 @@ Drop these inside this package folder (or `stock/` / `inputs/` — defaults chec
    - `qgl/lines.qrc`
 4. Copy the contents of **`dev_blind/vsh/resource/`** into **`/dev_blind/vsh/resource/`** on the PS3 and overwrite.
    - Leave `/dev_blind/vsh/module/game_ext_plugin.sprx` untouched.
-   - Optional swaps: replace `custom_render_plugin.rco`, `qgl/lines.qrc`, or `coldboot.raf` with any alternate variant before rebooting.
+   - Optional swaps: when using an alternate `.qrc` from `optional/` (or `variants/`), **rename it to `lines.qrc`** when replacing `/dev_blind/vsh/resource/qgl/lines.qrc`. Likewise, rename `coldboot-090-orig.raf` to **`coldboot.raf`** if you swap it in. *(Files inside `gameboots/<variant>/` are already named `custom_render_plugin.rco`.)*
 5. *(Optional)* To enable the `"PS3"` gameboot logo + audio on `4.85+` **Evilnat CFW**, toggle it on in Evilnat's CFW settings / webMAN MOD — no `.sprx` swap needed.
 6. Restart the PS3.
 
@@ -169,7 +168,7 @@ python3 ps3-090-pack.py \
 - `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/`, `tools/zrn-xmb-extract` — bundled builder inputs & GPL-2.0 parser (`LICENSE`)
 - `4.80-4.93/` — ready-to-copy universal package (verified on `4.84`, `4.89`, `4.92`, `4.93`)
 - `ps3-090-hybrid-4.80-4.93.zip` — zipped prebuilt `4.80-4.93/` pack (ready to install, no Python or `game_ext_plugin.sprx`)
-- `x.90-builder-v1.0.1.zip` *(on GitHub Releases)* — full runnable builder bundle (GUI, CLI, `tools/zrn-xmb-extract`, `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/`, `4.80-4.93/gameboots/`, `GUIDE.md`, `LICENSE`)
+- `x.90-builder-v1.0.1.zip` *(on GitHub Releases)* — full runnable builder bundle (GUI, CLI, `tools/zrn-xmb-extract`, `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/`, full `4.80-4.93/`, `GUIDE.md`, `LICENSE`)
 - `ps3-090-pack-out/` — created when you run a build (holds build outputs and timestamped `rpcs3-backup-*` folders)
 
 ### Sharing
