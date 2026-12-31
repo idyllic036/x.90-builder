@@ -91,6 +91,12 @@ DEFAULT_FW280_LOGO = _find_default(
     DOCS / "fw280_tex_scelogo_1024x64.png",
     fallback=ROOT / "2.80-sce-logo/fw280_tex_scelogo_1024x64.png",
 )
+PREBUILT_GAMEBOOT_DIR = ROOT / "4.80-4.93/gameboots"
+PREBUILT_RCO_MAP = {
+    "default-gameboot": PREBUILT_GAMEBOOT_DIR / "default/custom_render_plugin.rco",
+    "090-og": PREBUILT_GAMEBOOT_DIR / "0.90-og/custom_render_plugin.rco",
+    "090-normal": PREBUILT_GAMEBOOT_DIR / "0.90-normal/custom_render_plugin.rco",
+}
 DEFAULT_OUT_DIR = ROOT / "ps3-090-pack-out"
 DEFAULT_RPCS3_RES = pathlib.Path.home() / ".config/rpcs3/dev_flash/vsh/resource"
 
@@ -148,7 +154,7 @@ class PackWorker(QThread):
             else:
                 cmd += ["--base-qrc", cfg["base_qrc"]]
 
-            if cfg["stock_rco"]:
+            if cfg["stock_rco"] and not cfg["use_prebuilt_rco"]:
                 cmd += ["--stock-rco", cfg["stock_rco"]]
             cmd += [
                 "--version-label", cfg["label"],
@@ -234,7 +240,15 @@ class PackWorker(QThread):
                 self.log.emit("\nSelected lines.qrc: retail glare (sparkles ON)")
 
             # Apply selected gameboot RCO variant
-            if cfg["stock_rco"]:
+            if cfg["use_prebuilt_rco"]:
+                rco_src = PREBUILT_RCO_MAP.get(cfg["gameboot"])
+                if rco_src is None or not rco_src.is_file():
+                    raise FileNotFoundError(f"Prebuilt RCO not found: {rco_src}")
+                shutil.copy2(rco_src, res_dir / "custom_render_plugin.rco")
+                self.log.emit(
+                    f"Selected prebuilt RCO: {rco_src.relative_to(ROOT)} (sha256:{sha16(rco_src)})"
+                )
+            elif cfg["stock_rco"]:
                 rco_src = var_dir / "rco" / cfg["gameboot"] / "custom_render_plugin.rco"
                 if rco_src.exists():
                     shutil.copy2(rco_src, res_dir / "custom_render_plugin.rco")
@@ -337,15 +351,42 @@ class PackGui(QMainWindow):
         self.ed_qrc = self._path_row(form_in, "Retail lines.qrc:", str(DEFAULT_BASE_QRC), "QRC files (*.qrc);;All files (*)")
         self.ed_pup = self._path_row(form_in, "PS3UPDAT.PUP:", str(DEFAULT_BASE_PUP), "PUP files (*.PUP *.pup);;All files (*)")
         self.ed_keys = self._path_row(form_in, "Keys file:", "", "All files (*)")
+        self.chk_use_prebuilt_rco = QCheckBox("Use prebuilt")
+        self.chk_use_prebuilt_rco.setToolTip(
+            "Use the bundled 4.84–4.93 custom_render_plugin.rco from 4.80-4.93/gameboots/ (no stock .rco needed)"
+        )
+        self.chk_use_prebuilt_rco.toggled.connect(self._sync_prebuilt_rco)
+        rco_lbl_box = QWidget()
+        rco_lbl_lay = QHBoxLayout(rco_lbl_box)
+        rco_lbl_lay.setContentsMargins(0, 0, 0, 0)
+        rco_lbl_lay.setSpacing(4)
+        rco_lbl_lay.addWidget(QLabel("Stock .rco:"))
+        rco_info = QLabel("ⓘ")
+        rco_info.setToolTip("Affects both coldboot timing (vital) and gameboot type.")
+        rco_info.setStyleSheet("color: #4a6fa5; font-weight: bold;")
+        rco_info.setCursor(Qt.CursorShape.WhatsThisCursor)
+        rco_lbl_lay.addWidget(rco_info)
+        rco_lbl_lay.addStretch()
+
         self.ed_rco = self._path_row(
             form_in,
-            "Stock .rco:",
+            rco_lbl_box,
             str(DEFAULT_STOCK_RCO),
             "RCO files (*.rco);;All files (*)",
+            extra_widget=self.chk_use_prebuilt_rco,
         )
         self.ed_rco.setToolTip(
             "Target firmware's stock custom_render_plugin.rco (needed for 0.90 coldboot startup timing & gameboots)"
         )
+        self.lbl_prebuilt_hint = QLabel(
+            "Uses the prebuilt 4.84–4.93 custom_render_plugin.rco for your selected Gameboot variant "
+            "(includes 0.90 coldboot timing). It is copied into dev_blind/vsh/resource/custom_render_plugin.rco "
+            "for your pack (or installed straight into RPCS3 if checked)."
+        )
+        self.lbl_prebuilt_hint.setWordWrap(True)
+        self.lbl_prebuilt_hint.setStyleSheet("color: #4a6fa5; font-size: 9pt; padding: 2px 0 4px 0;")
+        self.lbl_prebuilt_hint.setVisible(False)
+        form_in.addRow("", self.lbl_prebuilt_hint)
         self.ed_label = QLineEdit("4.80-4.93")
         form_in.addRow("Version label:", self.ed_label)
         self.ed_out = self._path_row(form_in, "Output folder:", str(DEFAULT_OUT_DIR), "", is_dir=True)
@@ -424,14 +465,16 @@ class PackGui(QMainWindow):
 
         self.setCentralWidget(outer)
         self._sync_source_mode()
+        self._sync_prebuilt_rco(self.chk_use_prebuilt_rco.isChecked())
 
     def _path_row(
         self,
         form: QFormLayout,
-        label: str,
+        label: str | QWidget,
         default: str,
         filt: str,
         is_dir: bool = False,
+        extra_widget: QWidget | None = None,
     ) -> QLineEdit:
         if not hasattr(self, "_row_btns"):
             self._row_btns = {}
@@ -442,6 +485,8 @@ class PackGui(QMainWindow):
         self._row_btns[ed] = btn
         row.addWidget(ed, 1)
         row.addWidget(btn)
+        if extra_widget is not None:
+            row.addWidget(extra_widget)
         form.addRow(label, row)
         return ed
 
@@ -461,16 +506,23 @@ class PackGui(QMainWindow):
             ed.setEnabled(en)
             self._row_btns[ed].setEnabled(en)
 
+    def _sync_prebuilt_rco(self, use_prebuilt: bool) -> None:
+        self.ed_rco.setEnabled(not use_prebuilt)
+        self._row_btns[self.ed_rco].setEnabled(not use_prebuilt)
+        self.lbl_prebuilt_hint.setVisible(use_prebuilt)
+
     def _start_build(self) -> None:
         if self.worker and self.worker.isRunning():
             return
+        use_prebuilt = self.chk_use_prebuilt_rco.isChecked()
         stock_rco = self.ed_rco.text().strip()
-        if not stock_rco or not pathlib.Path(stock_rco).is_file():
+        if not use_prebuilt and (not stock_rco or not pathlib.Path(stock_rco).is_file()):
             ans = QMessageBox.warning(
                 self,
                 "Stock custom_render_plugin.rco missing",
                 "No valid stock custom_render_plugin.rco was selected.\n\n"
-                "Skipping it leaves stock anim_coldboot2 intact, which makes the 0.90 coldboot startup timing off.\n\n"
+                "Skipping it leaves stock anim_coldboot2 intact, which makes the 0.90 coldboot startup timing off.\n"
+                "(Or check 'Use prebuilt' to use the bundled 4.84–4.93 .rco.)\n\n"
                 "Continue anyway?",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,
@@ -493,6 +545,7 @@ class PackGui(QMainWindow):
             "base_pup": self.ed_pup.text().strip(),
             "keys": self.ed_keys.text().strip(),
             "stock_rco": stock_rco,
+            "use_prebuilt_rco": use_prebuilt,
             "hfw_7z": str(DEFAULT_HFW_7Z),
             "fw090_zip": str(DEFAULT_FW090_ZIP),
             "fw280_logo": str(DEFAULT_FW280_LOGO),
