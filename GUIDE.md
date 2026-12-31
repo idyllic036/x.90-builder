@@ -46,7 +46,7 @@ Drop these inside this package folder (or `stock/` / `inputs/` — defaults chec
 - **`custom_render_plugin.rco`** *(optional)* — grab `vsh/resource/custom_render_plugin.rco` the same way as above. Used as the base so stock `blur`, `anim_coldboot`, `anim_otherboot`, headers, and images stay intact. Check **`Keep stock`** beside the path box to skip patching it.
 - **`PS3UPDAT.PUP` + keys** *(alternative to `lines.qrc`)* — get the `.PUP` from Sony's official update page (latest `4.93`), a PS3 firmware archive (e.g., Darthsternie's Firmware Archive for older OFWs), or PSX-Place (Evilnat CFW / PS3Xploit HFW), and pair it with RPCS3's `rpcs3/Crypto/key_vault.h` or a JSON file `{"erk": "<64 hex>", "riv": "<32 hex>"}`. This only extracts `lines.qrc`, not `custom_render_plugin.rco`.
 
-*(Outside this workspace, `zrn-xmb-extract` is checked in the package folder and `tools/` first, then `../ztXMB/tools/zrn-xmb-extract` unless `--zrn-extract` is passed.)*
+*(Container parser **`tools/zrn-xmb-extract`** is already bundled unmodified from `z3r0n3br4instorm/ztXMB` under GPL-2.0 — see `LICENSE`.)*
 
 ### Steps
 1. Launch **`PS3-0.90-Pack-Builder.desktop`** (or run `python3 ps3-090-gui.py` inside this folder).
@@ -164,7 +164,7 @@ python3 ps3-090-pack.py \
 
 - `ps3-090-gui.py` / `PS3-0.90-Pack-Builder.desktop` — GUI builder & launcher
 - `ps3-090-pack.py` — single CLI builder (`lines.qrc`, `coldboot.raf`, `custom_render_plugin.rco`)
-- `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/` — bundled builder inputs
+- `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/`, `tools/zrn-xmb-extract` — bundled builder inputs & GPL-2.0 parser (`LICENSE`)
 - `4.80-4.93/` — ready-to-copy universal package (verified on `4.84`, `4.89`, `4.92`, `4.93`)
 - `ps3-090-hybrid-4.80-4.93.zip` — zipped prebuilt `4.80-4.93/` pack (`3.0 MB`, 16 files, no scripts or `game_ext_plugin.sprx`)
 - `ps3-090-pack-out/` — created when you run a build (holds build outputs and timestamped `rpcs3-backup-*` folders)

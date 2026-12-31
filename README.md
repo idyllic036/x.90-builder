@@ -14,12 +14,12 @@ See **[GUIDE.md](GUIDE.md)** for full instructions (prebuilt pack, GUI/CLI build
 - **`4.80-4.93/`** — unzipped prebuilt pack (`dev_blind/`, `gameboots/`, `optional/`, `README.txt`)
 - **`ps3-090-gui.py`** / **`PS3-0.90-Pack-Builder.desktop`** — PySide6 GUI builder
 - **`ps3-090-pack.py`** — unified CLI builder
-- **`0.90-hfw-sources/`**, **`0.90-media/`**, **`2.80-sce-logo/`** — bundled builder inputs
+- **`0.90-hfw-sources/`**, **`0.90-media/`**, **`2.80-sce-logo/`**, **`tools/zrn-xmb-extract`** — bundled builder inputs & container parser
 
-> Note: Running the builder scripts directly requires `zrn-xmb-extract` from [`z3r0n3br4instorm/ztXMB`](https://github.com/z3r0n3br4instorm/ztXMB) (GPL-2.0, not bundled here — pass `--zrn-extract` or place it inside this folder / `tools/`). If you just want to install, use **`ps3-090-hybrid-4.80-4.93.zip`** or **`4.80-4.93/`** directly.
+## License & Credits
+The builder scripts (`ps3-090-pack.py`, `ps3-090-gui.py`) and bundled `tools/zrn-xmb-extract` are distributed under **GPL-2.0** (see [LICENSE](LICENSE)). `tools/zrn-xmb-extract` is bundled unmodified from [`z3r0n3br4instorm/ztXMB`](https://github.com/z3r0n3br4instorm/ztXMB).
 
-## Credits
 - `@Naked_Snake1995` (0.90 / 1.00 / 3.00 coldboot & gameboot collection)
 - `@DeViL303`, `@Sandungas` & `@LuanTeles` (wave modding / `lines.qrc` documentation & 0.91 port base)
 - Author of *0.90 Wave Port Version 1* (4.89 HFW port base)
-- `z3r0n3br4instorm/ztXMB` (`zrn-xmb-extract` container parser)
+- `z3r0n3br4instorm/ztXMB` (`zrn-xmb-extract` container parser, GPL-2.0)
