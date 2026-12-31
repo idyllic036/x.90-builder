@@ -148,7 +148,7 @@ class PackWorker(QThread):
             else:
                 cmd += ["--base-qrc", cfg["base_qrc"]]
 
-            if cfg["stock_rco"] and not cfg["keep_stock_rco"]:
+            if cfg["stock_rco"]:
                 cmd += ["--stock-rco", cfg["stock_rco"]]
             cmd += [
                 "--version-label", cfg["label"],
@@ -234,9 +234,7 @@ class PackWorker(QThread):
                 self.log.emit("\nSelected lines.qrc: retail glare (sparkles ON)")
 
             # Apply selected gameboot RCO variant
-            if cfg["keep_stock_rco"]:
-                self.log.emit("Selected RCO: kept stock (custom_render_plugin.rco skipped)")
-            elif cfg["stock_rco"]:
+            if cfg["stock_rco"]:
                 rco_src = var_dir / "rco" / cfg["gameboot"] / "custom_render_plugin.rco"
                 if rco_src.exists():
                     shutil.copy2(rco_src, res_dir / "custom_render_plugin.rco")
@@ -339,17 +337,14 @@ class PackGui(QMainWindow):
         self.ed_qrc = self._path_row(form_in, "Retail lines.qrc:", str(DEFAULT_BASE_QRC), "QRC files (*.qrc);;All files (*)")
         self.ed_pup = self._path_row(form_in, "PS3UPDAT.PUP:", str(DEFAULT_BASE_PUP), "PUP files (*.PUP *.pup);;All files (*)")
         self.ed_keys = self._path_row(form_in, "Keys file:", "", "All files (*)")
-        self.chk_keep_stock_rco = QCheckBox("Keep stock")
-        self.chk_keep_stock_rco.setToolTip(
-            "Skip patching custom_render_plugin.rco (leaves stock .rco and gameboot untouched)"
-        )
-        self.chk_keep_stock_rco.toggled.connect(self._sync_stock_rco)
         self.ed_rco = self._path_row(
             form_in,
-            "Stock .rco (optional):",
+            "Stock .rco:",
             str(DEFAULT_STOCK_RCO),
             "RCO files (*.rco);;All files (*)",
-            extra_widget=self.chk_keep_stock_rco,
+        )
+        self.ed_rco.setToolTip(
+            "Target firmware's stock custom_render_plugin.rco (needed for 0.90 coldboot startup timing & gameboots)"
         )
         self.ed_label = QLineEdit("4.80-4.93")
         form_in.addRow("Version label:", self.ed_label)
@@ -429,7 +424,6 @@ class PackGui(QMainWindow):
 
         self.setCentralWidget(outer)
         self._sync_source_mode()
-        self._sync_stock_rco(self.chk_keep_stock_rco.isChecked())
 
     def _path_row(
         self,
@@ -438,7 +432,6 @@ class PackGui(QMainWindow):
         default: str,
         filt: str,
         is_dir: bool = False,
-        extra_widget: QWidget | None = None,
     ) -> QLineEdit:
         if not hasattr(self, "_row_btns"):
             self._row_btns = {}
@@ -449,8 +442,6 @@ class PackGui(QMainWindow):
         self._row_btns[ed] = btn
         row.addWidget(ed, 1)
         row.addWidget(btn)
-        if extra_widget is not None:
-            row.addWidget(extra_widget)
         form.addRow(label, row)
         return ed
 
@@ -470,14 +461,22 @@ class PackGui(QMainWindow):
             ed.setEnabled(en)
             self._row_btns[ed].setEnabled(en)
 
-    def _sync_stock_rco(self, keep_stock: bool) -> None:
-        self.ed_rco.setEnabled(not keep_stock)
-        self._row_btns[self.ed_rco].setEnabled(not keep_stock)
-        self.cb_gameboot.setEnabled(not keep_stock)
-
     def _start_build(self) -> None:
         if self.worker and self.worker.isRunning():
             return
+        stock_rco = self.ed_rco.text().strip()
+        if not stock_rco or not pathlib.Path(stock_rco).is_file():
+            ans = QMessageBox.warning(
+                self,
+                "Stock custom_render_plugin.rco missing",
+                "No valid stock custom_render_plugin.rco was selected.\n\n"
+                "Skipping it leaves stock anim_coldboot2 intact, which makes the 0.90 coldboot startup timing off.\n\n"
+                "Continue anyway?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if ans != QMessageBox.StandardButton.Yes:
+                return
         if self.chk_rpcs3.isChecked() and rpcs3_is_running():
             ans = QMessageBox.warning(
                 self,
@@ -493,8 +492,7 @@ class PackGui(QMainWindow):
             "base_qrc": self.ed_qrc.text().strip(),
             "base_pup": self.ed_pup.text().strip(),
             "keys": self.ed_keys.text().strip(),
-            "stock_rco": self.ed_rco.text().strip(),
-            "keep_stock_rco": self.chk_keep_stock_rco.isChecked(),
+            "stock_rco": stock_rco,
             "hfw_7z": str(DEFAULT_HFW_7Z),
             "fw090_zip": str(DEFAULT_FW090_ZIP),
             "fw280_logo": str(DEFAULT_FW280_LOGO),

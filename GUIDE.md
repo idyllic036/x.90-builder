@@ -43,16 +43,16 @@ Drop these inside this package folder (or `stock/` / `inputs/` — defaults chec
 - **`lines.qrc`** *(unless using a `.PUP`)* — target firmware's stock `qgl/lines.qrc`:
   - **RPCS3:** install the target `.PUP` (**File → Install Firmware**), then copy from `~/.config/rpcs3/dev_flash/vsh/resource/qgl/lines.qrc` *(Windows: `<RPCS3 folder>/dev_flash/vsh/resource/qgl/lines.qrc`)*.
   - **Physical PS3 (`CFW` / `HFW`/`HEN`):** copy `/dev_flash/vsh/resource/qgl/lines.qrc` to a FAT32 USB drive (`dev_usb000/`) with multiMAN, or pull it over FTP (no `/dev_blind` write access needed just to read it).
-- **`custom_render_plugin.rco`** *(optional)* — grab `vsh/resource/custom_render_plugin.rco` the same way as above. Used as the base so stock `blur`, `anim_coldboot`, `anim_otherboot`, headers, and images stay intact. Check **`Keep stock`** beside the path box to skip patching it.
+- **`custom_render_plugin.rco`** *(required for proper `0.90` startup timing & gameboots)* — grab `vsh/resource/custom_render_plugin.rco` the same way as above. Used as the base so stock `blur`, `anim_coldboot`, `anim_otherboot`, headers, and images stay intact while transplanting `0.90`'s 17-step `anim_coldboot2` and chosen `anim_gameboot`.
 - **`PS3UPDAT.PUP` + keys** *(alternative to `lines.qrc`)* — get the `.PUP` from Sony's official update page (latest `4.93`), a PS3 firmware archive (e.g., Darthsternie's Firmware Archive for older OFWs), or PSX-Place (Evilnat CFW / PS3Xploit HFW), and pair it with RPCS3's `rpcs3/Crypto/key_vault.h` or a JSON file `{"erk": "<64 hex>", "riv": "<32 hex>"}`. This only extracts `lines.qrc`, not `custom_render_plugin.rco`.
 
 *(Container parser **`tools/zrn-xmb-extract`** is already bundled unmodified from `z3r0n3br4instorm/ztXMB` under GPL-2.0 — see `LICENSE`.)*
 
 ### Steps
 1. Launch **`PS3-0.90-Pack-Builder.desktop`** (or run `python3 ps3-090-gui.py` inside this folder).
-2. Confirm **`Retail lines.qrc`** (or **`PS3UPDAT.PUP`** + keys) and **`Stock .rco (optional)`** (or check **`Keep stock`** beside it).
+2. Confirm **`Retail lines.qrc`** (or **`PS3UPDAT.PUP`** + keys) and **`Stock .rco`**.
 3. Choose your options:
-   - **Gameboot variant:** `Default` *(best looking)*, `0.90 OG`, or `0.90 Normal` *(disabled if **Keep stock** is checked)*
+   - **Gameboot variant:** `Default` *(best looking)*, `0.90 OG`, or `0.90 Normal`
    - **Glare mode:** `0.90 glare — fc[2] = 12.0` *(recommended)*
    - **Disable XMB sparkles:** unchecked keeps retail sparkles ON; checked sets `global alpha: 0` in all `PARTICLES.mnu`
    - **Keep original softer 0.90 coldboot.raf logo:** unchecked embeds the sharper FW `2.80` *"Sony Computer Entertainment"* logo
@@ -133,7 +133,7 @@ All **5 stock resource files** (`coldboot.raf`, `coldboot_stereo.ac3`, `coldboot
 |---|---|---|
 | **Extracted retail `lines.qrc`** | `--base-qrc` | Target firmware's stock `qgl/lines.qrc` |
 | **`PS3UPDAT.PUP` + keys** | `--base-pup`, `--keys` | Extracts `lines.qrc` directly from a `.PUP` (needs `key_vault.h` or JSON keys) |
-| **Stock `.rco` / `Keep stock`** | `--stock-rco` *(omit to keep stock)* | Patches only `anim_coldboot2` / `anim_gameboot` inside stock `custom_render_plugin.rco` |
+| **Stock `.rco`** | `--stock-rco` | Patches only `anim_coldboot2` / `anim_gameboot` inside stock `custom_render_plugin.rco` (required for `0.90` coldboot timing) |
 | **Glare `fc[2]=12.0` / `8.0` / `63.75`** | `--glare-variants` | Swaps in `0.90` `GlareSourcePre.fpo` + `GlareSource.fpo` (`12.0` recommended, `8.0` softer, `63.75` raw strong) |
 | **Retail glare** | *(default without flag)* | Keeps stock `4.xx` glare shaders (no `0.90` crimson boot bloom) |
 | **Disable XMB sparkles** | `--no-sparkles` | Sets `global alpha:float:0` in all 13 `PARTICLES.mnu` entries |
