@@ -287,7 +287,7 @@ class PackWorker(QThread):
 class PackGui(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("PS3 0.90 Coldboot / Wave Pack Builder")
+        self.setWindowTitle("0.90 Coldboot / Wave Pack Builder")
         self.resize(940, 940)
         self.worker: PackWorker | None = None
         self.last_out_dir = str(DEFAULT_OUT_DIR)
@@ -297,7 +297,7 @@ class PackGui(QMainWindow):
         root_lay.setSpacing(6)
         root_lay.setContentsMargins(10, 8, 10, 10)
 
-        title = QLabel("PS3 0.90 Coldboot / Gameboot → Retail XMB Wave")
+        title = QLabel("0.90 Coldboot / Gameboot → Retail XMB Wave")
         tf = title.font()
         tf.setPointSize(14)
         tf.setBold(True)

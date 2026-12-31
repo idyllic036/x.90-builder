@@ -1,5 +1,5 @@
-PS3 4.80-4.93 — Hybrid 0.90 Coldboot/Gameboot -> Retail XMB Wave Pack
-====================================================================
+4.80-4.93 — Hybrid 0.90 Coldboot/Gameboot -> Retail XMB Wave Pack
+================================================================
 
 COMPATIBILITY STATUS
 --------------------
@@ -103,9 +103,8 @@ multiMAN/FTP, or enter Recovery Mode and reinstall your same CFW/HFW .PUP
 CREDITS
 -------
 - @Naked_Snake1995 (0.90 / 1.00 / 3.00 coldboot & gameboot collection)
-- @DeViL303 & @Sandungas (wave modding / lines.qrc documentation & 0.91 port base)
+- @DeViL303, @Sandungas & @LuanTeles (wave modding / lines.qrc documentation & 0.91 port base)
 - Author of "0.90 Wave Port Version 1" (4.89 HFW port base)
-- Sony Computer Entertainment (original FW 0.90 / 2.80 / 4.xx assets)
 
 SHA-256 CHECKSUMS
 -----------------

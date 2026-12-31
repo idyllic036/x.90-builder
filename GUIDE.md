@@ -1,4 +1,4 @@
-# PS3 0.90 Coldboot / Gameboot → Retail XMB Wave — Guide
+# 0.90 Coldboot / Gameboot → Retail XMB Wave — Guide
 
 This guide covers using the prebuilt pack, building custom builds with the GUI/CLI, installing in **RPCS3** or on a **physical PS3** (`CFW` / `HFW`/`HEN`), and sharing.
 
@@ -164,5 +164,5 @@ python3 ps3-090-pack.py \
 - `ps3-090-pack-out/` — created when you run a build (holds build outputs and timestamped `rpcs3-backup-*` folders)
 
 ### Sharing
-- **Prebuilt pack (PSX-Place / MediaFire / Mega / Discord):** upload **`ps3-090-hybrid-4.80-4.93.zip`** with credits to `@Naked_Snake1995`, `@DeViL303`, `@Sandungas`, and the author of *0.90 Wave Port Version 1*.
+- **Prebuilt pack (PSX-Place / MediaFire / Mega / Discord):** upload **`ps3-090-hybrid-4.80-4.93.zip`** with credits to `@Naked_Snake1995`, `@DeViL303`, `@Sandungas`, `@LuanTeles`, and the author of *0.90 Wave Port Version 1*.
 - **Zero-Sony-assets GitHub repo:** share only the builder scripts and docs — omit `0.90-hfw-sources/`, `0.90-media/`, `2.80-sce-logo/`, `4.80-4.93/`, and the `.zip` (and note `zrn-xmb-extract` is GPL-2.0 from `z3r0n3br4instorm/ztXMB`).

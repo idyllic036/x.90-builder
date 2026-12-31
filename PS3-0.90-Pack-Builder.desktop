@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=PS3 0.90 Pack Builder
+Name=0.90 Pack Builder
 Comment=Build hybrid 0.90 coldboot/gameboot -> retail 4.80-4.93 XMB wave packs
 Exec=sh -c 'cd "$(dirname "$1")" && exec python3 ps3-090-gui.py' _ %k
 Icon=applications-games

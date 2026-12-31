@@ -1,6 +1,6 @@
 # x.90-builder
 
-Hybrid **PS3 Firmware `0.90` coldboot / gameboot → retail `4.80–4.93` XMB wave** builder and prebuilt pack, keeping monthly colors, optional sparkles, crimson `0.90` boot glare, and FW `2.80`'s sharper *"Sony Computer Entertainment"* logo.
+Hybrid **Firmware `0.90` coldboot / gameboot → retail `4.80–4.93` XMB wave** builder and prebuilt pack, keeping monthly colors, optional sparkles, crimson `0.90` boot glare, and FW `2.80`'s sharper *"Sony Computer Entertainment"* logo.
 
 See **[GUIDE.md](GUIDE.md)** for full instructions (prebuilt pack, GUI/CLI builder, RPCS3, and physical PS3 `CFW` / `HFW`/`HEN`).
 
@@ -17,7 +17,6 @@ See **[GUIDE.md](GUIDE.md)** for full instructions (prebuilt pack, GUI/CLI build
 
 ## Credits
 - `@Naked_Snake1995` (0.90 / 1.00 / 3.00 coldboot & gameboot collection)
-- `@DeViL303` & `@Sandungas` (wave modding / `lines.qrc` documentation & 0.91 port base)
+- `@DeViL303`, `@Sandungas` & `@LuanTeles` (wave modding / `lines.qrc` documentation & 0.91 port base)
 - Author of *0.90 Wave Port Version 1* (4.89 HFW port base)
 - `z3r0n3br4instorm/ztXMB` (`zrn-xmb-extract` container parser)
-- Sony Computer / Interactive Entertainment (original PS3 firmware assets)
