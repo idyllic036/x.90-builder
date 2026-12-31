@@ -16,6 +16,12 @@ See **[GUIDE.md](GUIDE.md)** for full instructions (prebuilt pack, GUI/CLI build
 - **`ps3-090-pack.py`** — unified CLI builder
 - **`0.90-hfw-sources/`**, **`0.90-media/`**, **`2.80-sce-logo/`**, **`tools/zrn-xmb-extract`** — bundled builder inputs & container parser
 
+## Requirements (Builder Only)
+Not needed if you just install the prebuilt zip. To run the GUI/CLI builder:
+```bash
+pip install pillow numpy PySide6   # add cryptography only for PS3UPDAT.PUP mode
+```
+
 ## License & Credits
 The builder scripts (`ps3-090-pack.py`, `ps3-090-gui.py`) and bundled `tools/zrn-xmb-extract` are distributed under **GPL-2.0** (see [LICENSE](LICENSE)). `tools/zrn-xmb-extract` is bundled unmodified from [`z3r0n3br4instorm/ztXMB`](https://github.com/z3r0n3br4instorm/ztXMB).
 

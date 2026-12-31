@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build a firmware-safe hybrid 0.90 -> 4.xx PS3 boot/wave package.
+# SPDX-License-Identifier: GPL-2.0-only
+"""Build a firmware-safe hybrid 0.90 -> 4.xx boot/wave package.
 
 Starts from a target firmware's retail lines.qrc (either extracted directly or
 pulled from a PS3UPDAT.PUP with --keys / ZRN_XMB_KEYS) and replaces ONLY the
