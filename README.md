@@ -25,6 +25,30 @@ Not needed if you just install the prebuilt zip. To run the GUI/CLI builder:
 ```bash
 pip install pillow numpy PySide6   # add cryptography only for PS3UPDAT.PUP mode
 ```
+## Visuals
+Coldboot (replaced with SCE logo)
+
+
+https://github.com/user-attachments/assets/2fa0f4e1-03d5-4642-b639-fa1740db8cec
+
+
+Default Gameboot (Retail) (best looking)
+
+
+https://github.com/user-attachments/assets/a4cd96f9-dec7-4166-b5bc-aa0773ec5232
+
+
+OG Gameboot
+
+
+https://github.com/user-attachments/assets/0b2e1fb0-6d5c-4e43-b2e4-4843d5fb3eaa
+
+
+OG Gameboot (Normal)
+
+
+https://github.com/user-attachments/assets/a2e4e19f-371a-4bda-a238-335551131af4
+
 
 ## License & Credits
 The builder scripts (`ps3-090-pack.py`, `ps3-090-gui.py`) and bundled `tools/zrn-xmb-extract` are distributed under **GPL-2.0** (see [LICENSE](LICENSE)). `tools/zrn-xmb-extract` is bundled unmodified from [`z3r0n3br4instorm/ztXMB`](https://github.com/z3r0n3br4instorm/ztXMB).
